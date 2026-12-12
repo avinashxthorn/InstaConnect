@@ -50,7 +50,7 @@ public class Bridge extends NotificationListenerService {
   JSONObject e=new JSONObject().put("message_id",hash(raw)).put("sender",sender).put("text",text).put("replyable",action(n)!=null);
   String shortcut=n.getShortcutId();
   if(Policy.canApprove(n.extras.getBoolean("android.isGroupConversation")||n.extras.getCharSequence("android.conversationTitle")!=null,shortcut,person)){
-   e.put("contact",hash(new JSONArray().put(s.getUser().getIdentifier()).put(shortcut).put(person).put(sender).toString()));
+   e.put("contact",hash(new JSONArray().put(s.getUid()).put(shortcut).put(person).put(sender).toString()));
   }
   return e;
  }
