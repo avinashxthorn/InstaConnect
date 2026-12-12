@@ -6,8 +6,7 @@ adb shell am start -W -n in.avi.instaconnect/.Main
 sleep 3
 adb shell dumpsys activity activities > /tmp/activities.txt
 grep -E '(topResumedActivity|mResumedActivity).*in.avi.instaconnect/.Main' /tmp/activities.txt
-adb shell uiautomator dump /sdcard/launch.xml
-adb exec-out cat /sdcard/launch.xml > /tmp/launch.xml
-grep -q 'Pair this phone' /tmp/launch.xml
-grep -q 'Connect securely' /tmp/launch.xml
+adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb shell am instrument -w in.avi.instaconnect.test/in.avi.instaconnect.LaunchCheck | tee /tmp/result.txt
+grep -q 'launchCheck=passed' /tmp/result.txt
 echo "Verified unpaired startup on Android"

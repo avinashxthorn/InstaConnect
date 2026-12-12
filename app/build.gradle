@@ -4,6 +4,7 @@ android {
     compileSdk 35
     defaultConfig {
         applicationId 'in.avi.instaconnect'
+        testInstrumentationRunner "in.avi.instaconnect.LaunchCheck"
         minSdk 28
         targetSdk 35
         versionCode 2

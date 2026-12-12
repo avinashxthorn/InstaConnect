@@ -22,7 +22,7 @@ jobs:
           javac -d /tmp/ic-tests app/src/main/java/in/avi/instaconnect/Policy.java tests/PolicyTest.java
           java -ea -cp /tmp/ic-tests in.avi.instaconnect.PolicyTest
       - name: Build native app
-        run: gradle --no-daemon :app:assembleDebug :app:testDebugUnitTest
+        run: gradle --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest
       - name: Verify APK signature
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk InstaConnect.apk
