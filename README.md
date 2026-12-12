@@ -22,3 +22,5 @@ Use JDK 17, Gradle 8.10.2 and Android SDK 35. Run the same commands as .github/w
 ## Device verification
 
 Use a consenting test contact. Check that an incoming notification appears once, dismissed actions cannot send, a manual reply only submits to Android, and a nonapproved sender cannot trigger automation. Verify stop offline and after restart. Policy tests do not exercise Instagram, the Android OS or live delivery.
+
+The workflow also installs the signed build on an Android 15 emulator and checks that the unpaired screen launches. No pairing secrets or live Instagram data are used.
